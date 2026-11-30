@@ -3,7 +3,39 @@
 Everything we installed / referenced this session, with install commands + what each does.
 Skills install into `~/.claude/skills/` (user-global) or via `/plugin`.
 
-_Last updated: 2026-11-24 — no new installs since 2026-11-18; html-demo now powers the site's live demo window._
+_Last updated: 2026-11-30 — added the Replica skill pack (11 skills) + camofox-browser; noted craft-anything (an app, not a skill)._
+
+---
+
+## 🧩 Added 2026-11-30
+
+### Replica pack — `Jakeschincariol/replica-skill` ✅ installed
+A bundle of **11 skills** for cloning an app end-to-end (recon → plan → build → ship). All live in `~/.claude/skills/` now.
+Install: `git clone https://github.com/Jakeschincariol/replica-skill` → copy each `replica-*/` folder into `~/.claude/skills/`.
+
+| Skill | What it does |
+|---|---|
+| **replica-recon** | Reverse-engineers any app into a recon map (screens, flows, data model, feature matrix). The entry point. |
+| **replica-architect** | Picks the stack, writes the SQL schema + API routes from the recon map. |
+| **replica-design** | Rebuilds the design system (tokens, components, states) with your own assets; WCAG contrast check. |
+| **replica-build** | Rebuilds the app screen by screen, every line fresh (never the original's code). |
+| **replica-backend** | Auth, migrations, Stripe payments, email, jobs, integrations — official APIs only. |
+| **replica-test** | Generates a test plan + Playwright e2e, files bug reports. |
+| **replica-diff** | Scores feature parity + screenshot layout diff vs the original. |
+| **replica-entrepreneur** | Mines real user reviews for what to fix / a positioning angle. |
+| **replica-brand** | Names + rebrands it as yours (trademark/domain checks, palette, logo brief, leftover sweep). |
+| **replica-launch** | Landing page, pricing, App/Play Store listings (lint-checked). |
+| **replica-deploy** | Ships live: domain, prod DB/env, Stripe live, OAuth, monitoring, TestFlight/Play. |
+
+### camofox-browser — `jo-inc/camofox-browser` 🖥️ local server
+**Anti-detection browser server for AI agents**, powered by Camoufox (a Firefox fork with C++-level fingerprint spoofing). Not a skill — a Node server.
+Run: `git clone https://github.com/jo-inc/camofox-browser && cd camofox-browser && npm install && npm start` → **http://localhost:9377**.
+
+### craft-anything — `storytold/craft-anything` ⚠️ app, not a skill
+A **Rust desktop/CLI app** that builds apps using your own local Claude Code (headless `claude -p` + its own MCP server). Big project (Cargo workspace) — clone + `cargo build`/`cargo run` to use it; there's no `SKILL.md` to drop into `~/.claude/skills/`. Cloned for reference, not installed as a skill.
+
+### modern-web-guidance — already installed (2026-11-18)
+`GoogleChrome/modern-web-guidance` — re-listed by you but already in `~/.claude/skills/`. Update by re-cloning and copying `skills/modern-web-guidance` over the old copy.
 
 ---
 
