@@ -19,7 +19,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private string _search = "";
     private bool _navving;
     private Color _accent = (Color)ColorConverter.ConvertFromString("#8B7CF0");
-    public const string Version = "3.1";
+    public const string Version = "3.3";
     private HashSet<string> _favs = Engine.GetFavorites();
     private string _perfTab = "Power plans";
     private System.Threading.CancellationTokenSource? _stressCts;
@@ -30,7 +30,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private record StyleDef(string Key, string Name, string Accent, string Kind);
     private static readonly StyleDef[] Styles =
     {
-        new("obsidian", "NullZone", "#35D07A", "dark"),
+        new("obsidian", "NullZone", "#C9CDD6", "dark"),
         new("legacy", "Legacy", "#8B7CF0", "dark"),
         new("event-horizon", "Event Horizon", "#8B5CF6", "dark"),
         new("nebula", "Nebula", "#FFD45E", "dark"),
@@ -54,7 +54,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private static readonly string[] AppCats = { "Browsers", "Gaming", "Media", "Dev", "Utilities" };
     private static bool _compact;
     private string _netRegion = "Europe";
-    private static readonly string[] NetRegions = { "Europe", "Americas", "Asia" };
+    private static readonly string[] NetRegions = { "Europe", "America", "Asia" };
 
     private static readonly Dictionary<string, string> IconGeo = new()
     {
@@ -137,6 +137,10 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
                 ApplyStyle(Engine.GetStyle() is { Length: > 0 } st ? st : "obsidian");
                 CheckUpdates();
                 if (Engine.FirstRun()) FirstRunTour();
+                // Remember the restore-point preference instead of relying on the checkbox each time.
+                if (Engine.AutoRestoreAsked()) RestoreCheck.IsChecked = Engine.GetAutoRestore();
+                else AskAutoRestore();
+                MaybeShowWhatsNew();
                 InitLogBar();
                 InitLogoTilt();
                 InitGlowCursor();
@@ -198,6 +202,47 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             OpenUrl(releasesPage);
             UpdateBtn.IsEnabled = true;
         }
+    }
+
+    // ---------------- "what's new" (shown once after the app updates to a new version) ----------------
+    private void MaybeShowWhatsNew()
+    {
+        try
+        {
+            var seen = Engine.GetSeenVersion();
+            // Only celebrate an actual upgrade: a previous version was recorded and it differs from this one.
+            // Brand-new installs (seen empty) just record the version silently — no changelog for a first run.
+            if (!string.IsNullOrEmpty(seen) && seen != Version)
+            {
+                var body = Loc.S("What's new in VoidTweaks v" + Version + ":") + "\n\n"
+                    + Loc.S("•  BIOS tweaks — a new low-level section behind a 15s safety warning.") + "\n"
+                    + Loc.S("•  NullZone is now pure black & white, with a bolder starfield.") + "\n"
+                    + Loc.S("•  Auto restore point — opt-in safety net before bulk changes (once a day).") + "\n"
+                    + Loc.S("•  488 new translated strings across all 8 languages.") + "\n\n"
+                    + Loc.S("💜 Check out my profile: guns.lol/hunk_ — tips and more. Much love!");
+                System.Windows.MessageBox.Show(this, body, Loc.S("VoidTweaks — What's new"),
+                    System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
+            }
+            Engine.SetSeenVersion(Version);
+        }
+        catch (System.Exception ex) { App.Log("MaybeShowWhatsNew", ex); }
+    }
+
+    // ---------------- auto restore point (asked once, on first launch) ----------------
+    private void AskAutoRestore()
+    {
+        try
+        {
+            var r = System.Windows.MessageBox.Show(this,
+                Loc.S("Turn on auto restore points?\n\nVoidTweaks can make one Windows restore point before your first bulk change each day — a safety net you can roll back to if a tweak misbehaves. It won't spam: at most one point per day, not one per click. You can change this anytime in Settings."),
+                Loc.S("VoidTweaks — Auto restore"),
+                System.Windows.MessageBoxButton.YesNo, System.Windows.MessageBoxImage.Question);
+            bool on = r == System.Windows.MessageBoxResult.Yes;
+            Engine.SetAutoRestore(on);
+            Engine.MarkAutoRestoreAsked();
+            RestoreCheck.IsChecked = on;
+        }
+        catch (System.Exception ex) { App.Log("AskAutoRestore", ex); }
     }
 
     // ---------------- system tray ----------------
@@ -358,11 +403,12 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         var canvas = new System.Windows.Controls.Canvas { Width = 1000, Height = 600 };
         for (int i = 0; i < count; i++)
         {
-            double sz = 0.35 + _rng.NextDouble() * 1.25;                 // smaller = more distant
-            var dot = new Ellipse { Width = sz, Height = sz, Fill = new SolidColorBrush(Color.FromRgb(0xEA, 0xEE, 0xF8)) };
+            double sz = 0.6 + _rng.NextDouble() * 2.0;                   // smaller = more distant
+            var dot = new Ellipse { Width = sz, Height = sz, Fill = new SolidColorBrush(Color.FromRgb(0xF4, 0xF7, 0xFF)) };
             System.Windows.Controls.Canvas.SetLeft(dot, _rng.NextDouble() * 1000);
             System.Windows.Controls.Canvas.SetTop(dot, _rng.NextDouble() * 600);
-            double lo = 0.05 + _rng.NextDouble() * 0.16, hi = 0.32 + _rng.NextDouble() * 0.5;   // dimmer
+            double lo = 0.12 + _rng.NextDouble() * 0.22, hi = 0.5 + _rng.NextDouble() * 0.5;   // bolder
+            if (sz > 1.9) dot.Effect = new System.Windows.Media.Effects.DropShadowEffect { Color = Colors.White, BlurRadius = 6, ShadowDepth = 0, Opacity = 0.9 }; // brighter hero stars glow
             dot.Opacity = lo;
             var tw = new System.Windows.Media.Animation.DoubleAnimation(lo, hi, System.TimeSpan.FromSeconds(2.4 + _rng.NextDouble() * 4.0))
             { AutoReverse = true, RepeatBehavior = System.Windows.Media.Animation.RepeatBehavior.Forever, BeginTime = System.TimeSpan.FromSeconds(_rng.NextDouble() * 5), EasingFunction = new System.Windows.Media.Animation.SineEase() };
@@ -449,7 +495,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
                 // deep near-black + drifting light + a distant-star field + a centred white black-hole
                 MovingGlow(58, 0xC6, 0xD2, 0xE6, 0.92, 0.72, new Point(0.12, -0.08), new Point(0.9, 0.24), 9);
                 MovingGlow(32, 0x7A, 0x90, 0xB2, 0.72, 0.6, new Point(0.95, 1.1), new Point(0.08, 0.78), 13);
-                AddStars(100); AddBlackhole(); break;
+                AddStars(175); AddBlackhole(); break;
             case "event-horizon": BuildEventHorizon(); break;
             case "terminal": BuildMatrixRain(); break;
             case "synthwave": BuildSynthwave(); break;
@@ -1626,7 +1672,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
     private static (string title, string sub, string[] tips) RegionAdvice(string region) => region switch
     {
-        "Americas" => ("Best settings — Americas", "US · Canada · LATAM (Comcast · Spectrum · AT&T · Claro…).", new[]
+        "America" => ("Best settings — America", "US · Canada · LATAM (Comcast · Spectrum · AT&T · Claro…).", new[]
         {
             "•  DNS:  Cloudflare 1.1.1.1 and Google 8.8.8.8 are both widely peered across North & South America — benchmark to see which wins on your line. Quad9 9.9.9.9 adds malware filtering.",
             "•  Wi‑Fi band:  prefer 5 GHz (channels 36 / 40 / 44 / 48). In the US/Canada 2.4 GHz is limited to channels 1–11 — stick to 1, 6 or 11.",
@@ -2055,6 +2101,13 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         var mb = Btn("Create weekly task", () => { Log("=== schedule maintenance ==="); Log(Engine.ScheduleMaintenance()); }); mb.Appearance = Wpf.Ui.Controls.ControlAppearance.Primary;
         m.Children.Add(mb);
         TweakList.Items.Add(Card(m));
+
+        var ar = Section("Auto restore point", "Make a Windows restore point before your first bulk change each day — a safety net to roll back to. At most one per day, never one per click.");
+        var arts = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = Engine.GetAutoRestore(), Content = Loc.S("Create a restore point before bulk changes (once a day)") };
+        arts.Checked += (_, _) => { Engine.SetAutoRestore(true); Engine.MarkAutoRestoreAsked(); try { RestoreCheck.IsChecked = true; } catch { } };
+        arts.Unchecked += (_, _) => { Engine.SetAutoRestore(false); Engine.MarkAutoRestoreAsked(); try { RestoreCheck.IsChecked = false; } catch { } };
+        ar.Children.Add(arts);
+        TweakList.Items.Add(Card(ar));
 
         var dc = Section("Discord Rich Presence", "Show “Playing VoidTweaks” on your Discord profile. Make a free app at discord.com/developers → New Application, copy its Application ID here, then Enable. (For the logo, upload an art asset named 'voidtweaks' in that app.)");
         var dtb = new Wpf.Ui.Controls.TextBox { PlaceholderText = Loc.S("Discord Application (Client) ID"), Text = Engine.GetDiscordId(), Margin = new Thickness(0, 0, 0, 10) };
@@ -3132,7 +3185,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
 
         System.Threading.Tasks.Task.Run(() =>
         {
-            if (!revert && restore) Engine.RestorePoint();
+            // Create a restore point before bulk changes — but at most once per day, so it never
+            // snowballs into a point per click. Windows also throttles to ~1/24h as a backstop.
+            if (!revert && restore && Engine.ShouldAutoRestoreToday()) { Engine.RestorePoint(); Engine.MarkAutoRestoreToday(); }
             var outp = Engine.RunCommands(cmds);
             Dispatcher.Invoke(() =>
             {

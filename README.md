@@ -100,7 +100,7 @@ Each card **glows green when applied, red when not**, shows its risk level, and 
 Deep virus scanning with the built-in Windows engine — **quick**, **full**, or **offline (pre-boot)** — plus pointers to heavier community tools when something won't budge.
 
 ### 📶 Networking & 🎮 Gaming
-- **Networking** — connection + DNS benchmark with region-tuned advice (Europe / Americas / Asia).
+- **Networking** — connection + DNS benchmark with region-tuned advice (Europe / America / Asia).
 - **Game profiles** — one-click, reversible tweak sets per game type (Competitive FPS, AAA, online multiplayer, streaming, low-end).
 - **Overclock** — plain-English benchmarks and **safe, spec-aware** tuning advice + a live NVIDIA GPU monitor. It never changes your clocks/voltages for you.
 

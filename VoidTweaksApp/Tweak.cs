@@ -510,6 +510,32 @@ public static class Engine
     public static string GetStyle() { try { return File.Exists(StylePath) ? File.ReadAllText(StylePath).Trim() : ""; } catch { return ""; } }
     public static void SetStyle(string s) { try { Directory.CreateDirectory(DataDir); File.WriteAllText(StylePath, s.Trim()); } catch { } }
 
+    // ---- "what's new": the app version the user last saw the changelog for ----
+    private static string SeenVersionPath => Path.Combine(DataDir, "seen-version.txt");
+    public static string GetSeenVersion() { try { return File.Exists(SeenVersionPath) ? File.ReadAllText(SeenVersionPath).Trim() : ""; } catch { return ""; } }
+    public static void SetSeenVersion(string v) { try { Directory.CreateDirectory(DataDir); File.WriteAllText(SeenVersionPath, (v ?? "").Trim()); } catch { } }
+
+    // ---- auto restore point (opt-in, throttled to once per day before bulk changes) ----
+    private static string AutoRestorePath => Path.Combine(DataDir, "autorestore.txt");   // "on" / "off"
+    private static string AutoRestoreAskedPath => Path.Combine(DataDir, "autorestore-asked.txt");
+    private static string AutoRestoreDatePath => Path.Combine(DataDir, "autorestore-date.txt"); // yyyy-MM-dd of last auto point
+    public static bool GetAutoRestore() { try { return File.Exists(AutoRestorePath) && File.ReadAllText(AutoRestorePath).Trim() == "on"; } catch { return false; } }
+    public static void SetAutoRestore(bool on) { try { Directory.CreateDirectory(DataDir); File.WriteAllText(AutoRestorePath, on ? "on" : "off"); } catch { } }
+    public static bool AutoRestoreAsked() { try { return File.Exists(AutoRestoreAskedPath); } catch { return false; } }
+    public static void MarkAutoRestoreAsked() { try { Directory.CreateDirectory(DataDir); File.WriteAllText(AutoRestoreAskedPath, "1"); } catch { } }
+    // True once per calendar day; records today's date so later bulk actions the same day skip it.
+    public static bool ShouldAutoRestoreToday()
+    {
+        try
+        {
+            var today = DateTime.Now.ToString("yyyy-MM-dd");
+            var last = File.Exists(AutoRestoreDatePath) ? File.ReadAllText(AutoRestoreDatePath).Trim() : "";
+            return last != today;
+        }
+        catch { return true; }
+    }
+    public static void MarkAutoRestoreToday() { try { Directory.CreateDirectory(DataDir); File.WriteAllText(AutoRestoreDatePath, DateTime.Now.ToString("yyyy-MM-dd")); } catch { } }
+
     // ---- change history (audit log of applied / reverted tweaks) ----
     private static string HistoryPath => Path.Combine(DataDir, "history.log");
     public static void RecordHistory(IEnumerable<(string id, string name)> items, string action)
