@@ -57,7 +57,7 @@ Most "PC optimizers" are closed boxes: they hide what they change, nag you to pa
 
 <img src="docs/promo/ad-shots.webp" width="880" alt="See it. Change it. Revert it. — VoidTweaks Home and tweak list"/>
 
-<img src="docs/img/home.png" width="880"/>
+
 
 </div>
 
