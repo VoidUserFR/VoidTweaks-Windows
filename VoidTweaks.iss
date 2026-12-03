@@ -3,7 +3,7 @@
 ; Output: installer\VoidTweaks-Setup.exe
 
 #define MyAppName "VoidTweaks"
-#define MyAppVersion "3.3"
+#define MyAppVersion "3.4"
 #define MyAppPublisher "VoidTweaks"
 #define MyAppExe "VoidTweaks.exe"
 
