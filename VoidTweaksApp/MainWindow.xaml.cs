@@ -2133,6 +2133,20 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         m.Children.Add(mb);
         AddSec("scheduled maintenance weekly task dns temp cleanup", Card(m));
 
+        var ru = Section("Keep tweaks after Windows Update", "Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).");
+        var ruts = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = Engine.ReapplyEnabled(), Content = Loc.S("Re-apply my tweaks after every Windows Update") };
+        ruts.Checked += (_, _) =>
+        {
+            var ids = _cat.Tweaks.Where(t => Engine.State(t) == "applied").Select(t => t.Id).ToList();
+            if (ids.Count == 0) { Log("Re-apply: no tweaks are applied yet — apply some first, then toggle this on."); ruts.IsChecked = false; return; }
+            Log("=== enable re-apply after update ===");
+            Log(Engine.EnableReapply(ids));
+            Log($"Re-apply armed for {ids.Count} tweak(s).");
+        };
+        ruts.Unchecked += (_, _) => { Log("=== disable re-apply after update ==="); Log(Engine.DisableReapply()); };
+        ru.Children.Add(ruts);
+        AddSec("re-apply reapply after windows update keep tweaks scheduled persist survive", Card(ru));
+
         var ar = Section("Auto restore point", "Make a Windows restore point before your first bulk change each day — a safety net to roll back to. At most one per day, never one per click.");
         var arts = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = Engine.GetAutoRestore(), Content = Loc.S("Create a restore point before bulk changes (once a day)") };
         arts.Checked += (_, _) => { Engine.SetAutoRestore(true); Engine.MarkAutoRestoreAsked(); try { RestoreCheck.IsChecked = true; } catch { } };

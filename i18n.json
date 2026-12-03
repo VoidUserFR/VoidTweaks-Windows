@@ -146,7 +146,18 @@
   "tw.maint-clear-thumbnails": "Clear thumbnail cache",
   "tw.maint-restart-explorer": "Restart Explorer",
   "tw.clean-temp": "Clear temp files",
-  "tw.clean-windows-temp": "Clear Windows temp files"
+  "tw.clean-windows-temp": "Clear Windows temp files",
+  "tw.ai-clicktodo-off": "Disable Click to Do",
+  "tw.ai-settings-agent-off": "Disable AI agent in Settings",
+  "tw.ai-recall-enablement-off": "Block Recall from ever turning on",
+  "tw.ai-copilot-uninstall": "Uninstall the Copilot app",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.",
+  "s.Keep tweaks after Windows Update": "Keep tweaks after Windows Update",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).",
+  "s.Re-apply my tweaks after every Windows Update": "Re-apply my tweaks after every Windows Update"
  },
  "pt": {
   "nav.Home": "Início",
@@ -651,7 +662,18 @@
   "s.■  Stop": "■  Parar",
   "s.▶  Start stress test": "▶  Iniciar teste de stress",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  Avançado. Cada ajuste precisa de reinício + administrador e pode afetar a estabilidade. Crie um ponto de restauração (separador Restaurar) antes de começar.",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  As configurações de BIOS/UEFI ficam no firmware e são alteradas por sua conta e risco — uma errada pode impedir o PC de arrancar. O VoidTweaks apenas lê e orienta; nunca mexe nos interruptores da BIOS por si. Anote os valores atuais antes de alterar algo."
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  As configurações de BIOS/UEFI ficam no firmware e são alteradas por sua conta e risco — uma errada pode impedir o PC de arrancar. O VoidTweaks apenas lê e orienta; nunca mexe nos interruptores da BIOS por si. Anote os valores atuais antes de alterar algo.",
+  "tw.ai-clicktodo-off": "Desativar Click to Do",
+  "tw.ai-settings-agent-off": "Desativar agente de IA nas Definições",
+  "tw.ai-recall-enablement-off": "Impedir que o Recall seja ativado",
+  "tw.ai-copilot-uninstall": "Desinstalar o aplicativo Copilot",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Desliga a sobreposição de IA Click to Do (a que é ativada com Win+Clique / Win+Q sobre conteúdo).",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Remove o 'agente' de IA / respostas do Copilot da caixa de pesquisa das Definições do Windows.",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "Bloqueio mais forte do Recall (25H2): política que impede totalmente a ativação do Recall, além do bloqueio de capturas.",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Remove de facto o aplicativo Microsoft Copilot (não apenas o desativa). Reverter reinstala-o da Loja via winget.",
+  "s.Keep tweaks after Windows Update": "Manter ajustes após o Windows Update",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "As atualizações do Windows costumam repor ajustes silenciosamente. Ative isto e o VoidTweaks reaplica automaticamente os ajustes atualmente ativos após cada atualização (através de uma tarefa agendada).",
+  "s.Re-apply my tweaks after every Windows Update": "Reaplicar os meus ajustes após cada Windows Update"
  },
  "ru": {
   "nav.Home": "Главная",
@@ -1159,7 +1181,18 @@
   "s.■  Stop": "■  Стоп",
   "s.▶  Start stress test": "▶  Начать стресс-тест",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  Для продвинутых. Каждая настройка требует перезагрузки и прав администратора и может повлиять на стабильность. Создайте точку восстановления (вкладка «Восстановление») перед началом.",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  Настройки BIOS/UEFI хранятся в прошивке и изменяются на ваш страх и риск — ошибка может помешать запуску ПК. VoidTweaks только читает и подсказывает; он никогда не переключает параметры BIOS за вас. Запишите текущие значения перед любыми изменениями."
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  Настройки BIOS/UEFI хранятся в прошивке и изменяются на ваш страх и риск — ошибка может помешать запуску ПК. VoidTweaks только читает и подсказывает; он никогда не переключает параметры BIOS за вас. Запишите текущие значения перед любыми изменениями.",
+  "tw.ai-clicktodo-off": "Отключить «Click to Do»",
+  "tw.ai-settings-agent-off": "Отключить ИИ-агента в Параметрах",
+  "tw.ai-recall-enablement-off": "Запретить включение Recall",
+  "tw.ai-copilot-uninstall": "Удалить приложение Copilot",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Отключает ИИ-наложение Click to Do (вызывается Win+щелчок / Win+Q по содержимому).",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Убирает ИИ-«агента» / ответы Copilot из поля поиска в Параметрах Windows.",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "Более жёсткая блокировка Recall (25H2): политика, полностью запрещающая включение Recall, в дополнение к блокировке снимков.",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Полностью удаляет приложение Microsoft Copilot (а не просто отключает). Откат переустанавливает его из Магазина через winget.",
+  "s.Keep tweaks after Windows Update": "Сохранять твики после обновления Windows",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Обновления Windows часто незаметно сбрасывают твики. Включите это, и VoidTweaks будет автоматически повторно применять ваши активные твики после каждого обновления (через запланированную задачу).",
+  "s.Re-apply my tweaks after every Windows Update": "Повторно применять мои твики после каждого обновления Windows"
  },
  "fr": {
   "nav.Home": "Accueil",
@@ -1663,7 +1696,18 @@
   "s.■  Stop": "■  Arrêter",
   "s.▶  Start stress test": "▶  Démarrer le test de charge",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  Avancé. Chaque réglage nécessite un redémarrage + administrateur et peut affecter la stabilité. Créez un point de restauration (onglet Restauration) avant de commencer.",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  Les paramètres BIOS/UEFI résident dans le firmware et se modifient à vos risques — une erreur peut empêcher le PC de démarrer. VoidTweaks se contente de lire et de guider ; il ne bascule jamais les options du BIOS à votre place. Notez les valeurs actuelles avant toute modification."
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  Les paramètres BIOS/UEFI résident dans le firmware et se modifient à vos risques — une erreur peut empêcher le PC de démarrer. VoidTweaks se contente de lire et de guider ; il ne bascule jamais les options du BIOS à votre place. Notez les valeurs actuelles avant toute modification.",
+  "tw.ai-clicktodo-off": "Désactiver Click to Do",
+  "tw.ai-settings-agent-off": "Désactiver l'agent IA dans les Paramètres",
+  "tw.ai-recall-enablement-off": "Empêcher Recall de s'activer",
+  "tw.ai-copilot-uninstall": "Désinstaller l'application Copilot",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Désactive la superposition IA Click to Do (déclenchée par Win+Clic / Win+Q sur un contenu).",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Supprime l'« agent » IA / les réponses Copilot de la zone de recherche des Paramètres Windows.",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "Blocage renforcé de Recall (25H2) : stratégie qui empêche totalement l'activation de Recall, en plus du blocage des captures.",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Supprime réellement l'application Microsoft Copilot (pas seulement la désactiver). L'annulation la réinstalle depuis le Store via winget.",
+  "s.Keep tweaks after Windows Update": "Conserver les réglages après Windows Update",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Les mises à jour de Windows réinitialisent souvent discrètement les réglages. Activez ceci et VoidTweaks réapplique automatiquement vos réglages actifs après chaque mise à jour (via une tâche planifiée).",
+  "s.Re-apply my tweaks after every Windows Update": "Réappliquer mes réglages après chaque Windows Update"
  },
  "de": {
   "nav.Home": "Start",
@@ -2167,7 +2211,18 @@
   "s.■  Stop": "■  Stopp",
   "s.▶  Start stress test": "▶  Stresstest starten",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  Fortgeschritten. Jede Optimierung erfordert Neustart + Administrator und kann die Stabilität beeinflussen. Erstellen Sie vor dem Start einen Wiederherstellungspunkt (Tab „Wiederherstellen“).",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  BIOS/UEFI-Einstellungen liegen in der Firmware und werden auf eigenes Risiko geändert — eine falsche kann den PC-Start verhindern. VoidTweaks liest und leitet nur an; es schaltet nie BIOS-Optionen für Sie um. Notieren Sie die aktuellen Werte, bevor Sie etwas ändern."
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  BIOS/UEFI-Einstellungen liegen in der Firmware und werden auf eigenes Risiko geändert — eine falsche kann den PC-Start verhindern. VoidTweaks liest und leitet nur an; es schaltet nie BIOS-Optionen für Sie um. Notieren Sie die aktuellen Werte, bevor Sie etwas ändern.",
+  "tw.ai-clicktodo-off": "Click to Do deaktivieren",
+  "tw.ai-settings-agent-off": "KI-Agent in den Einstellungen deaktivieren",
+  "tw.ai-recall-enablement-off": "Aktivierung von Recall verhindern",
+  "tw.ai-copilot-uninstall": "Copilot-App deinstallieren",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Deaktiviert das KI-Overlay „Click to Do“ (ausgelöst durch Win+Klick / Win+Q auf Inhalten).",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Entfernt den KI-„Agenten“ / Copilot-Antworten aus dem Suchfeld der Windows-Einstellungen.",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "Stärkere Recall-Sperre (25H2): Richtlinie, die das Aktivieren von Recall vollständig verhindert – zusätzlich zur Snapshot-Sperre.",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Entfernt die Microsoft-Copilot-App wirklich (nicht nur deaktivieren). Das Rückgängigmachen installiert sie über winget aus dem Store neu.",
+  "s.Keep tweaks after Windows Update": "Optimierungen nach Windows-Update beibehalten",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Windows-Updates setzen Optimierungen oft unbemerkt zurück. Aktivieren Sie dies, und VoidTweaks wendet Ihre aktuell aktiven Optimierungen nach jedem Update automatisch erneut an (über eine geplante Aufgabe).",
+  "s.Re-apply my tweaks after every Windows Update": "Meine Optimierungen nach jedem Windows-Update erneut anwenden"
  },
  "es": {
   "nav.Home": "Inicio",
@@ -2672,7 +2727,18 @@
   "s.■  Stop": "■  Detener",
   "s.▶  Start stress test": "▶  Iniciar prueba de estrés",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  Avanzado. Cada ajuste requiere reinicio + administrador y puede afectar la estabilidad. Crea un punto de restauración (pestaña Restaurar) antes de empezar.",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  La configuración de BIOS/UEFI reside en el firmware y se cambia bajo tu responsabilidad — una incorrecta puede impedir que el PC arranque. VoidTweaks solo lee y orienta; nunca cambia los interruptores de la BIOS por ti. Anota los valores actuales antes de cambiar nada."
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  La configuración de BIOS/UEFI reside en el firmware y se cambia bajo tu responsabilidad — una incorrecta puede impedir que el PC arranque. VoidTweaks solo lee y orienta; nunca cambia los interruptores de la BIOS por ti. Anota los valores actuales antes de cambiar nada.",
+  "tw.ai-clicktodo-off": "Desactivar Click to Do",
+  "tw.ai-settings-agent-off": "Desactivar el agente de IA en Configuración",
+  "tw.ai-recall-enablement-off": "Impedir que Recall se active",
+  "tw.ai-copilot-uninstall": "Desinstalar la aplicación Copilot",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Desactiva la superposición de IA Click to Do (la que se activa con Win+clic / Win+Q sobre contenido).",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Quita el 'agente' de IA / las respuestas de Copilot del cuadro de búsqueda de Configuración de Windows.",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "Bloqueo más fuerte de Recall (25H2): directiva que impide por completo que Recall se active, además del bloqueo de capturas.",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Elimina realmente la aplicación Microsoft Copilot (no solo la desactiva). Revertir la reinstala desde la Tienda mediante winget.",
+  "s.Keep tweaks after Windows Update": "Mantener los ajustes tras Windows Update",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Las actualizaciones de Windows suelen restablecer los ajustes en silencio. Activa esto y VoidTweaks volverá a aplicar automáticamente tus ajustes activos después de cada actualización (mediante una tarea programada).",
+  "s.Re-apply my tweaks after every Windows Update": "Volver a aplicar mis ajustes tras cada Windows Update"
  },
  "zh": {
   "nav.Home": "主页",
@@ -3181,7 +3247,18 @@
   "s.■  Stop": "■  停止",
   "s.▶  Start stress test": "▶  开始压力测试",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  高级。每项调整都需要重启 + 管理员权限，并可能影响稳定性。开始前请创建还原点（“还原”选项卡）。",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  BIOS/UEFI 设置位于固件中，更改需自担风险——错误的设置可能导致电脑无法启动。VoidTweaks 只读取并提供指引；绝不会替你切换 BIOS 选项。更改前请记下当前值。"
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  BIOS/UEFI 设置位于固件中，更改需自担风险——错误的设置可能导致电脑无法启动。VoidTweaks 只读取并提供指引；绝不会替你切换 BIOS 选项。更改前请记下当前值。",
+  "tw.ai-clicktodo-off": "禁用 Click to Do",
+  "tw.ai-settings-agent-off": "禁用“设置”中的 AI 代理",
+  "tw.ai-recall-enablement-off": "阻止 Recall 被启用",
+  "tw.ai-copilot-uninstall": "卸载 Copilot 应用",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "关闭 Click to Do 的 AI 浮层（通过对内容按 Win+单击 / Win+Q 触发）。",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "从 Windows“设置”搜索框中移除 AI“代理”/ Copilot 回答。",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "更强的 Recall 阻止（25H2）：在快照阻止之外，彻底禁止启用 Recall 的策略。",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "真正移除 Microsoft Copilot 应用（不仅是禁用）。还原会通过 winget 从商店重新安装。",
+  "s.Keep tweaks after Windows Update": "在 Windows 更新后保留优化",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Windows 更新常常悄悄重置优化。开启后，VoidTweaks 会在每次更新后自动重新应用你当前已启用的优化（通过计划任务）。",
+  "s.Re-apply my tweaks after every Windows Update": "每次 Windows 更新后重新应用我的优化"
  },
  "it": {
   "nav.Home": "Home",
@@ -3684,7 +3761,18 @@
   "s.■  Stop": "■  Ferma",
   "s.▶  Start stress test": "▶  Avvia stress test",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  Avanzato. Ogni modifica richiede riavvio + amministratore e può influire sulla stabilità. Crea un punto di ripristino (scheda Ripristino) prima di iniziare.",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  Le impostazioni BIOS/UEFI risiedono nel firmware e si modificano a tuo rischio — una sbagliata può impedire l'avvio del PC. VoidTweaks si limita a leggere e guidare; non modifica mai gli interruttori del BIOS al posto tuo. Annota i valori attuali prima di cambiare qualcosa."
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  Le impostazioni BIOS/UEFI risiedono nel firmware e si modificano a tuo rischio — una sbagliata può impedire l'avvio del PC. VoidTweaks si limita a leggere e guidare; non modifica mai gli interruttori del BIOS al posto tuo. Annota i valori attuali prima di cambiare qualcosa.",
+  "tw.ai-clicktodo-off": "Disattiva Click to Do",
+  "tw.ai-settings-agent-off": "Disattiva l'agente IA nelle Impostazioni",
+  "tw.ai-recall-enablement-off": "Impedisci l'attivazione di Recall",
+  "tw.ai-copilot-uninstall": "Disinstalla l'app Copilot",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Disattiva l'overlay IA Click to Do (quello attivato con Win+clic / Win+Q sui contenuti).",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Rimuove l'«agente» IA / le risposte di Copilot dalla casella di ricerca delle Impostazioni di Windows.",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "Blocco più severo di Recall (25H2): criterio che impedisce del tutto l'attivazione di Recall, oltre al blocco degli snapshot.",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Rimuove davvero l'app Microsoft Copilot (non la disattiva soltanto). Il ripristino la reinstalla dallo Store tramite winget.",
+  "s.Keep tweaks after Windows Update": "Mantieni le modifiche dopo Windows Update",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Gli aggiornamenti di Windows spesso ripristinano silenziosamente le modifiche. Attiva questa opzione e VoidTweaks riapplicherà automaticamente le modifiche attive dopo ogni aggiornamento (tramite un'attività pianificata).",
+  "s.Re-apply my tweaks after every Windows Update": "Riapplica le mie modifiche dopo ogni Windows Update"
  },
  "ja": {
   "nav.Home": "ホーム",
@@ -4192,6 +4280,17 @@
   "s.■  Stop": "■  停止",
   "s.▶  Start stress test": "▶  ストレステスト開始",
   "s.⚠  Advanced. Each tweak needs a reboot + administrator and can affect stability. Make a restore point (Restore tab) before you start.": "⚠  上級者向け。各調整には再起動と管理者権限が必要で、安定性に影響する場合があります。開始前に復元ポイント（「復元」タブ）を作成してください。",
-  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  BIOS/UEFI 設定はファームウェア内にあり、変更は自己責任です——誤ると PC が起動しなくなることがあります。VoidTweaks は読み取りと案内のみで、BIOS の項目を代わりに切り替えることはありません。変更前に現在の値を控えてください。"
+  "s.⚠  BIOS/UEFI settings live in firmware and change at your own risk — a wrong one can stop your PC booting. VoidTweaks only reads and guides; it never flips BIOS switches for you. Note the current values before you change anything.": "⚠  BIOS/UEFI 設定はファームウェア内にあり、変更は自己責任です——誤ると PC が起動しなくなることがあります。VoidTweaks は読み取りと案内のみで、BIOS の項目を代わりに切り替えることはありません。変更前に現在の値を控えてください。",
+  "tw.ai-clicktodo-off": "Click to Do を無効化",
+  "tw.ai-settings-agent-off": "設定内の AI エージェントを無効化",
+  "tw.ai-recall-enablement-off": "Recall の有効化を禁止",
+  "tw.ai-copilot-uninstall": "Copilot アプリをアンインストール",
+  "s.Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).": "Click to Do の AI オーバーレイ（コンテンツ上で Win+クリック / Win+Q で起動）を無効にします。",
+  "s.Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.": "Windows 設定の検索ボックスから AI「エージェント」/ Copilot の回答を削除します。",
+  "s.Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.": "より強力な Recall ブロック（25H2）：スナップショットのブロックに加え、Recall の有効化自体を禁止するポリシー。",
+  "s.Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.": "Microsoft Copilot アプリを実際に削除します（無効化だけではありません）。元に戻すと winget 経由でストアから再インストールします。",
+  "s.Keep tweaks after Windows Update": "Windows Update 後も設定を維持",
+  "s.Windows updates often quietly reset tweaks. Turn this on and VoidTweaks re-applies your currently-applied tweaks automatically after each update (via a scheduled task).": "Windows Update はしばしば設定を気づかないうちにリセットします。これをオンにすると、VoidTweaks は更新のたびに現在適用中の設定を自動的に再適用します（スケジュールされたタスクで）。",
+  "s.Re-apply my tweaks after every Windows Update": "Windows Update のたびに設定を再適用"
  }
 }

@@ -876,6 +876,77 @@
       ]
     },
     {
+      "id": "ai-clicktodo-off",
+      "name": "Disable Click to Do",
+      "category": "AI & Bloat",
+      "description": "Turn off the Click to Do AI overlay (the one triggered by Win+Click / Win+Q on content).",
+      "impact": "low",
+      "risk": "low",
+      "requiresAdmin": true,
+      "needsRestart": false,
+      "reversible": true,
+      "apply": [
+        "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v DisableClickToDo /t REG_DWORD /d 1 /f",
+        "reg add \"HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsAI\" /v DisableClickToDo /t REG_DWORD /d 1 /f"
+      ],
+      "revert": [
+        "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v DisableClickToDo /f",
+        "reg delete \"HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsAI\" /v DisableClickToDo /f"
+      ]
+    },
+    {
+      "id": "ai-settings-agent-off",
+      "name": "Disable AI agent in Settings",
+      "category": "AI & Bloat",
+      "description": "Remove the AI 'agent' / Copilot answers from the Windows Settings app search box.",
+      "impact": "low",
+      "risk": "low",
+      "requiresAdmin": true,
+      "needsRestart": false,
+      "reversible": true,
+      "apply": [
+        "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v DisableAIDataAnalysis /t REG_DWORD /d 1 /f",
+        "reg add \"HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsAI\" /v DisableSettingsAgent /t REG_DWORD /d 1 /f"
+      ],
+      "revert": [
+        "reg delete \"HKCU\\Software\\Policies\\Microsoft\\Windows\\WindowsAI\" /v DisableSettingsAgent /f"
+      ]
+    },
+    {
+      "id": "ai-recall-enablement-off",
+      "name": "Block Recall from ever turning on",
+      "category": "AI & Bloat",
+      "description": "Harder Recall block (25H2): policy that stops Recall from being enabled at all, on top of the snapshot block.",
+      "impact": "low",
+      "risk": "low",
+      "requiresAdmin": true,
+      "needsRestart": false,
+      "reversible": true,
+      "apply": [
+        "reg add \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v AllowRecallEnablement /t REG_DWORD /d 0 /f"
+      ],
+      "revert": [
+        "reg delete \"HKLM\\SOFTWARE\\Policies\\Microsoft\\Windows\\WindowsAI\" /v AllowRecallEnablement /f"
+      ]
+    },
+    {
+      "id": "ai-copilot-uninstall",
+      "name": "Uninstall the Copilot app",
+      "category": "AI & Bloat",
+      "description": "Actually remove the Microsoft Copilot app (not just disable it). Revert reinstalls it from the Store via winget.",
+      "impact": "low",
+      "risk": "medium",
+      "requiresAdmin": false,
+      "needsRestart": false,
+      "reversible": true,
+      "apply": [
+        "Get-AppxPackage *Microsoft.Copilot* | Remove-AppxPackage -ErrorAction SilentlyContinue; 'Copilot app removed (if it was installed).'"
+      ],
+      "revert": [
+        "winget install --id 9NHT9RB2F4HD -e --accept-source-agreements --accept-package-agreements"
+      ]
+    },
+    {
       "id": "bloat-teams-chat-off",
       "name": "Remove Teams Chat icon",
       "category": "AI & Bloat",

@@ -623,6 +623,60 @@ public static class Engine
         return now;
     }
 
+    // ---- re-apply after Windows Update ----
+    // Windows feature/quality updates often reset registry-based tweaks. We save the set of
+    // tweak ids the user wants kept, and a Scheduled Task re-asserts them after each update.
+    private const string ReapplyTaskName = "VoidTweaks ReApply";
+    private static string ReapplySetPath => Path.Combine(DataDir, "reapply-set.txt");
+
+    public static HashSet<string> GetReapplySet()
+    {
+        try { return File.Exists(ReapplySetPath) ? new HashSet<string>(File.ReadAllLines(ReapplySetPath).Select(x => x.Trim()).Where(x => x.Length > 0), StringComparer.OrdinalIgnoreCase) : new(StringComparer.OrdinalIgnoreCase); }
+        catch { return new(StringComparer.OrdinalIgnoreCase); }
+    }
+    public static void SaveReapplySet(IEnumerable<string> ids)
+    {
+        try { Directory.CreateDirectory(DataDir); File.WriteAllLines(ReapplySetPath, ids.Select(x => x.Trim()).Where(x => x.Length > 0).Distinct()); } catch { }
+    }
+
+    public static bool ReapplyEnabled()
+    {
+        try { var o = RunOne($"(schtasks /Query /TN \"{ReapplyTaskName}\" 2>$null); $LASTEXITCODE"); return (o ?? "").TrimEnd().EndsWith("0"); }
+        catch { return false; }
+    }
+
+    // Register a task that fires on Windows Update "installation successful" (System log, EventID 19)
+    // and runs this exe with --reapply. Runs as the current user at highest privileges so HKCU tweaks land correctly.
+    public static string EnableReapply(IEnumerable<string> ids)
+    {
+        SaveReapplySet(ids);
+        var exe = System.Environment.ProcessPath ?? Path.Combine(AppContext.BaseDirectory, "VoidTweaks.exe");
+        var tr = $"\\\"{exe}\\\" --reapply";
+        var mo = "*[System[Provider[@Name='Microsoft-Windows-WindowsUpdateClient'] and (EventID=19)]]";
+        var cmd = $"schtasks /Create /F /RL HIGHEST /TN \"{ReapplyTaskName}\" /SC ONEVENT /EC System /MO \"{mo}\" /TR \"{tr}\"";
+        return RunCommands(new[] { cmd });
+    }
+
+    public static string DisableReapply() => RunCommands(new[] { $"schtasks /Delete /F /TN \"{ReapplyTaskName}\"" });
+
+    // Headless path invoked by the scheduled task: re-assert every saved tweak's Apply commands.
+    public static string ReapplyNow()
+    {
+        var set = GetReapplySet();
+        if (set.Count == 0) return "Re-apply: nothing saved.";
+        var cat = Load();
+        var cmds = new List<string>();
+        int n = 0;
+        foreach (var t in cat.Tweaks)
+        {
+            if (!set.Contains(t.Id)) continue;
+            foreach (var c in t.Apply) cmds.Add(c);
+            n++;
+        }
+        var log = RunCommands(cmds);
+        return $"Re-applied {n} tweak(s) after an update.\n{log}";
+    }
+
     // ---- power plans ----
     public static string PowerPlanActive()
     {

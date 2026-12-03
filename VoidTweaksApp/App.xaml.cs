@@ -1,5 +1,6 @@
 using System;
 using System.IO;
+using System.Linq;
 using System.Windows;
 
 namespace VoidTweaks;
@@ -8,6 +9,21 @@ public partial class App : System.Windows.Application
 {
     protected override void OnStartup(StartupEventArgs e)
     {
+        // Headless mode: re-apply saved tweaks after a Windows Update (run by the scheduled task), then exit.
+        if (e.Args.Any(a => string.Equals(a, "--reapply", StringComparison.OrdinalIgnoreCase)))
+        {
+            try
+            {
+                var result = Engine.ReapplyNow();
+                Directory.CreateDirectory(LogDir);
+                File.AppendAllText(ReapplyLogPath,
+                    $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] {result}{Environment.NewLine}{new string('-', 48)}{Environment.NewLine}");
+            }
+            catch (Exception ex) { Log("ReapplyNow", ex); }
+            Shutdown(0);
+            return;
+        }
+
         // Catch anything that would otherwise close the app with no message.
         DispatcherUnhandledException += (_, ev) =>
         {
@@ -24,10 +40,12 @@ public partial class App : System.Windows.Application
             Log("Task", ev.Exception); ev.SetObserved();
         };
         base.OnStartup(e);
+        new MainWindow().Show();
     }
 
     public static string LogDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VoidTweaks");
     public static string LogPath => Path.Combine(LogDir, "crash.log");
+    public static string ReapplyLogPath => Path.Combine(LogDir, "reapply.log");
 
     // Append an entry to %LocalAppData%\VoidTweaks\crash.log (best-effort, never throws).
     public static void Log(string where, Exception ex)
