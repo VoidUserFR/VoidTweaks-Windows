@@ -1549,6 +1549,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         AddQa("⚡  Boost", () => BoostBtn_Click(this, new RoutedEventArgs()), true);
         AddQa("🧹  Clean junk", () => RunCleanupSet(new[] { "clean-temp", "clean-windows-temp", "maint-clear-thumbnails", "maint-clear-store-cache", "maint-empty-recyclebin" }, "Clean junk"));
         AddQa("🛡️  Scan", () => Select("Security"));
+        AddQa("💾  Restore point", CreateRestorePointNow);
         AddQa("📊  Benchmark", () => Select("Overclock"));
         AddQa("⚡  Power & Stress", () => Select("Power & Stress"));
         qaSec.Children.Add(qa);
@@ -2042,6 +2043,19 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         HeaderSub.Text = Loc.S("Appearance — make it yours");
         TweakList.Items.Clear();
 
+        // Settings search: each section card is collected with its keywords, and the box below filters them live.
+        var secList = new List<(FrameworkElement card, string kw)>();
+        var box = new StackPanel();
+        void AddSec(string kw, FrameworkElement card) { box.Children.Add(card); secList.Add((card, kw.ToLowerInvariant())); }
+        var searchBox = new Wpf.Ui.Controls.TextBox { PlaceholderText = Loc.S("Search settings…"), Margin = new Thickness(0, 0, 0, 10) };
+        searchBox.TextChanged += (_, _) =>
+        {
+            var q = (searchBox.Text ?? "").Trim().ToLowerInvariant();
+            foreach (var (card, kw) in secList) card.Visibility = (q.Length == 0 || kw.Contains(q)) ? Visibility.Visible : Visibility.Collapsed;
+        };
+        TweakList.Items.Add(searchBox);
+        TweakList.Items.Add(box);
+
         var lang = Section(Loc.T("set.language", "Language"), Loc.T("set.languageDesc", "Choose the app language."));
         var lrow = new WrapPanel();
         foreach (var code in Loc.Available)
@@ -2052,7 +2066,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             lrow.Children.Add(lb);
         }
         lang.Children.Add(lrow);
-        TweakList.Items.Add(Card(lang));
+        AddSec("language app language idioma", Card(lang));
 
         var t = Section("Theme", "Dark or light base.");
         var trow = new StackPanel { Orientation = Orientation.Horizontal };
@@ -2060,7 +2074,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         var light = Btn("Light", () => ApplyThemeMode("light")); light.Width = 100; light.Margin = new Thickness(0, 0, 8, 0);
         var soft = Btn("Soft dark", () => ApplyThemeMode("soft")); soft.Width = 100;
         trow.Children.Add(dark); trow.Children.Add(light); trow.Children.Add(soft); t.Children.Add(trow);
-        TweakList.Items.Add(Card(t));
+        AddSec("theme dark light soft base", Card(t));
 
         var a = Section("Accent colour", "Pick the highlight colour used across the app.");
         var arow = new StackPanel { Orientation = Orientation.Horizontal };
@@ -2074,14 +2088,14 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             arow.Children.Add(sw);
         }
         a.Children.Add(arow);
-        TweakList.Items.Add(Card(a));
+        AddSec("accent colour color highlight", Card(a));
 
         var d = Section("Density", "Comfortable has roomier cards; Compact fits more on screen.");
         var drow = new StackPanel { Orientation = Orientation.Horizontal };
         var comfy = Btn("Comfortable", () => { _compact = false; Render(); }); comfy.Width = 110; comfy.Margin = new Thickness(0, 0, 8, 0);
         var compact = Btn("Compact", () => { _compact = true; Render(); }); compact.Width = 110;
         drow.Children.Add(comfy); drow.Children.Add(compact); d.Children.Add(drow);
-        TweakList.Items.Add(Card(d));
+        AddSec("density comfortable compact spacing", Card(d));
 
         var b = Section("UI style", "Pick the app's look. NullZone is the default; Legacy keeps the classic UI. Event Horizon, Nebula, Midnight Terminal, Synthwave and Fluent each bring their own animated background.");
         var srow = new WrapPanel();
@@ -2095,19 +2109,19 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             srow.Children.Add(sb);
         }
         b.Children.Add(srow);
-        TweakList.Items.Add(Card(b));
+        AddSec("ui style look nullzone legacy background theme appearance", Card(b));
 
         var m = Section("Scheduled maintenance", "Create a weekly task (Sundays, noon) that flushes DNS and clears temp files.");
         var mb = Btn("Create weekly task", () => { Log("=== schedule maintenance ==="); Log(Engine.ScheduleMaintenance()); }); mb.Appearance = Wpf.Ui.Controls.ControlAppearance.Primary;
         m.Children.Add(mb);
-        TweakList.Items.Add(Card(m));
+        AddSec("scheduled maintenance weekly task dns temp cleanup", Card(m));
 
         var ar = Section("Auto restore point", "Make a Windows restore point before your first bulk change each day — a safety net to roll back to. At most one per day, never one per click.");
         var arts = new Wpf.Ui.Controls.ToggleSwitch { IsChecked = Engine.GetAutoRestore(), Content = Loc.S("Create a restore point before bulk changes (once a day)") };
         arts.Checked += (_, _) => { Engine.SetAutoRestore(true); Engine.MarkAutoRestoreAsked(); try { RestoreCheck.IsChecked = true; } catch { } };
         arts.Unchecked += (_, _) => { Engine.SetAutoRestore(false); Engine.MarkAutoRestoreAsked(); try { RestoreCheck.IsChecked = false; } catch { } };
         ar.Children.Add(arts);
-        TweakList.Items.Add(Card(ar));
+        AddSec("auto restore point safety net backup bulk", Card(ar));
 
         var dc = Section("Discord Rich Presence", "Show “Playing VoidTweaks” on your Discord profile. Make a free app at discord.com/developers → New Application, copy its Application ID here, then Enable. (For the logo, upload an art asset named 'voidtweaks' in that app.)");
         var dtb = new Wpf.Ui.Controls.TextBox { PlaceholderText = Loc.S("Discord Application (Client) ID"), Text = Engine.GetDiscordId(), Margin = new Thickness(0, 0, 0, 10) };
@@ -2116,10 +2130,27 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         var ddis = Btn("Disable", () => { Engine.SetDiscordId(""); StopRpc(); Log("Discord Rich Presence: off."); });
         dcrow.Children.Add(den); dcrow.Children.Add(ddis);
         dc.Children.Add(dtb); dc.Children.Add(dcrow);
-        TweakList.Items.Add(Card(dc));
+        AddSec("discord rich presence status profile", Card(dc));
+
+        var hp = Section("Help & bug reports", "Hit a problem? Grab the crash log and open an issue on GitHub so I can fix it fast.");
+        var hrow = new WrapPanel();
+        var cpl = Btn("Copy crash log", CopyCrashLog); cpl.Margin = new Thickness(0, 0, 8, 0);
+        var rbg = Btn("Report a bug on GitHub", () => OpenUrl(BugReportUrl())); rbg.Appearance = Wpf.Ui.Controls.ControlAppearance.Primary;
+        hrow.Children.Add(cpl); hrow.Children.Add(rbg);
+        hp.Children.Add(hrow);
+        AddSec("help bug report crash log github issue problem support", Card(hp));
 
         var ab = Section("About", $"VoidTweaks — compiled C# / WPF-UI app. {_cat.Tweaks.Count} tweaks across {_cat.Categories.Count} categories. No telemetry, no paywall.");
-        TweakList.Items.Add(Card(ab));
+        AddSec("about version tweaks categories", Card(ab));
+    }
+
+    // Prefilled GitHub new-issue URL (version + OS so reports arrive with context).
+    private static string BugReportUrl()
+    {
+        var body = $"**VoidTweaks version:** v{Version}\n**Windows:** {System.Environment.OSVersion.Version}\n\n**What happened:**\n\n\n**Steps to reproduce:**\n\n\n_Tip: paste your crash log here (Settings → Copy crash log)._";
+        return "https://github.com/VoidUserFR/VoidTweaks-Windows/issues/new"
+             + "?title=" + System.Uri.EscapeDataString($"[Bug] v{Version}: ")
+             + "&body=" + System.Uri.EscapeDataString(body);
     }
 
     // ---------------- apps (winget) ----------------
@@ -2869,6 +2900,32 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     }
 
     // ================ restore points ================
+    // Create a restore point immediately (shared by the Restore tab and the Home quick action).
+    private void CreateRestorePointNow()
+    {
+        if (!IsAdmin()) { ShowToast(Loc.S("Needs administrator")); return; }
+        Log("=== create restore point ===");
+        SetBusy(true);
+        System.Threading.Tasks.Task.Run(() => { var r = Engine.CreateRestorePointNamed(); Dispatcher.Invoke(() => { Log(r); SetBusy(false); ShowToast(Loc.S("Restore point") + " ✓"); if (_sel == "Restore") ShowRestore(); }); });
+    }
+
+    // Copy the crash log to the clipboard for bug reports (or say there isn't one).
+    private void CopyCrashLog()
+    {
+        try
+        {
+            if (System.IO.File.Exists(App.LogPath))
+            {
+                var txt = System.IO.File.ReadAllText(App.LogPath);
+                System.Windows.Clipboard.SetText(txt);
+                Log("Crash log copied to clipboard (" + App.LogPath + ").");
+                ShowToast(Loc.S("Crash log copied") + " ✓");
+            }
+            else { Log("No crash log found at " + App.LogPath); ShowToast(Loc.S("No crash log — nice, no crashes!")); }
+        }
+        catch (System.Exception ex) { Log("Could not copy crash log: " + ex.Message); }
+    }
+
     private void ShowRestore()
     {
         HeaderTitle.Text = Loc.S("Restore points");
@@ -2876,23 +2933,20 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         TweakList.Items.Clear();
 
         var make = Section("Create a restore point", "Snapshots system files, the registry and settings. VoidTweaks already offers this before applying tweaks (the 'Restore point first' checkbox).");
-        var mb = Btn("Create restore point now", () =>
-        {
-            Log("=== create restore point ===");
-            SetBusy(true);
-            System.Threading.Tasks.Task.Run(() => { var r = Engine.CreateRestorePointNamed(); Dispatcher.Invoke(() => { Log(r); SetBusy(false); ShowToast(Loc.S("Restore point") + " ✓"); if (_sel == "Restore") ShowRestore(); }); });
-        });
+        var mb = Btn("Create restore point now", () => CreateRestorePointNow());
         mb.Appearance = Wpf.Ui.Controls.ControlAppearance.Primary;
         if (!IsAdmin()) { mb.IsEnabled = false; mb.ToolTip = Loc.S("Needs administrator"); }
         make.Children.Add(mb);
         TweakList.Items.Add(Card(make));
 
         var list = Section("Restore points", "Your recent snapshots. Restoring rolls Windows back to that moment and restarts the PC — your personal files are untouched.");
+        var countBadge = new TextBlock { Text = "", Opacity = 0.6, FontSize = 12.5, VerticalAlignment = VerticalAlignment.Center, Margin = new Thickness(8, 0, 0, 0) };
+        ((StackPanel)list.Children[0]).Children.Add(countBadge);   // append to the section head row
         var rpHost = new StackPanel { Margin = new Thickness(0, 8, 0, 0) };
         rpHost.Children.Add(new TextBlock { Text = Loc.S("Reading…"), Opacity = 0.7, FontSize = 12.5 });
         list.Children.Add(rpHost);
         TweakList.Items.Add(Card(list));
-        LoadRestorePoints(rpHost);
+        LoadRestorePoints(rpHost, countBadge);
 
         var roll = Section("Roll back", "Opens Windows System Restore so you can pick a point and revert. VoidTweaks never rolls back silently — you confirm it there.");
         var rb = Btn("Open System Restore", () => Engine.OpenRestoreUi()); rb.Appearance = Wpf.Ui.Controls.ControlAppearance.Secondary;
@@ -2929,7 +2983,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         TweakList.Items.Add(Card(hist));
     }
 
-    private void LoadRestorePoints(Panel host)
+    private void LoadRestorePoints(Panel host, TextBlock? countBadge = null)
     {
         System.Threading.Tasks.Task.Run(() =>
         {
@@ -2938,8 +2992,8 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             {
                 host.Children.Clear();
                 var t = (raw ?? "").Trim();
-                if (t.Length == 0 || t == "NONE") { host.Children.Add(new TextBlock { Text = Loc.S("No restore points yet. Create one above for a safety net."), Opacity = 0.6, FontSize = 12.5, TextWrapping = TextWrapping.Wrap }); return; }
-                if (t.StartsWith("ERR:")) { host.Children.Add(new TextBlock { Text = Loc.S("Couldn't read restore points — System Protection may be off, or this needs administrator."), Opacity = 0.6, FontSize = 12.5, TextWrapping = TextWrapping.Wrap }); return; }
+                if (t.Length == 0 || t == "NONE") { host.Children.Add(new TextBlock { Text = Loc.S("No restore points yet. Create one above for a safety net."), Opacity = 0.6, FontSize = 12.5, TextWrapping = TextWrapping.Wrap }); if (countBadge != null) countBadge.Text = "· 0"; return; }
+                if (t.StartsWith("ERR:")) { host.Children.Add(new TextBlock { Text = Loc.S("Couldn't read restore points — System Protection may be off, or this needs administrator."), Opacity = 0.6, FontSize = 12.5, TextWrapping = TextWrapping.Wrap }); if (countBadge != null) countBadge.Text = ""; return; }
                 int n = 0;
                 foreach (var line in t.Replace("\r", "").Split('\n'))
                 {
@@ -2949,6 +3003,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
                     n++;
                 }
                 if (n == 0) host.Children.Add(new TextBlock { Text = Loc.S("No restore points yet. Create one above for a safety net."), Opacity = 0.6, FontSize = 12.5 });
+                if (countBadge != null) countBadge.Text = n == 1 ? "· 1 saved" : $"· {n} saved";
             });
         });
     }
