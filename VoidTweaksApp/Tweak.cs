@@ -817,8 +817,10 @@ public static class Engine
         catch { return ""; }
     }
 
-    // The latest release's installer asset (…-Setup.exe) download URL, or "" if none.
-    public static async System.Threading.Tasks.Task<string> LatestSetupUrl()
+    // The latest release's installer: its download URL, file name, and the expected SHA256
+    // (read from the release's SHA256SUMS asset). Sha256 is null if the release has no sums file.
+    public record UpdateInfo(string Url, string Name, string? Sha256);
+    public static async System.Threading.Tasks.Task<UpdateInfo?> LatestInstallerAsync()
     {
         try
         {
@@ -826,21 +828,50 @@ public static class Engine
             http.DefaultRequestHeaders.UserAgent.ParseAdd("VoidTweaks-UpdateCheck");
             var json = await http.GetStringAsync("https://api.github.com/repos/VoidUserFR/VoidTweaks-Windows/releases/latest");
             using var doc = JsonDocument.Parse(json);
+            string exeUrl = "", exeName = "", sumsUrl = "";
             foreach (var a in doc.RootElement.GetProperty("assets").EnumerateArray())
             {
                 var name = a.GetProperty("name").GetString() ?? "";
-                if (name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && name.Contains("Setup", StringComparison.OrdinalIgnoreCase))
-                    return a.GetProperty("browser_download_url").GetString() ?? "";
+                var dl = a.GetProperty("browser_download_url").GetString() ?? "";
+                if (name.EndsWith(".exe", StringComparison.OrdinalIgnoreCase) && name.Contains("Setup", StringComparison.OrdinalIgnoreCase)) { exeUrl = dl; exeName = name; }
+                else if (name.StartsWith("SHA256SUMS", StringComparison.OrdinalIgnoreCase) && name.EndsWith(".txt", StringComparison.OrdinalIgnoreCase)) sumsUrl = dl;
             }
+            if (exeUrl.Length == 0) return null;
+            string? hash = null;
+            if (sumsUrl.Length > 0)
+            {
+                try
+                {
+                    var sums = await http.GetStringAsync(sumsUrl);
+                    foreach (var line in sums.Replace("\r", "").Split('\n'))
+                    {
+                        // format: "<hex hash>  <filename>"
+                        var parts = line.Trim().Split(new[] { ' ' }, 2, StringSplitOptions.RemoveEmptyEntries);
+                        if (parts.Length == 2 && parts[1].Trim().Equals(exeName, StringComparison.OrdinalIgnoreCase)) { hash = parts[0].Trim(); break; }
+                    }
+                }
+                catch { }
+            }
+            return new UpdateInfo(exeUrl, exeName, hash);
         }
-        catch { }
-        return "";
+        catch { return null; }
     }
 
-    // Downloads a URL to %TEMP%\<fileName> and returns the local path. Throws on failure.
+    // SHA256 of a file as uppercase hex.
+    public static string Sha256OfFile(string path)
+    {
+        using var sha = System.Security.Cryptography.SHA256.Create();
+        using var fs = File.OpenRead(path);
+        return System.Convert.ToHexString(sha.ComputeHash(fs));
+    }
+
+    // Downloads a URL into a fresh, unique temp folder (not a predictable, world-writable path)
+    // and returns the local file path. Throws on failure.
     public static async System.Threading.Tasks.Task<string> DownloadToTempAsync(string url, string fileName)
     {
-        var dest = Path.Combine(Path.GetTempPath(), fileName);
+        var dir = Path.Combine(Path.GetTempPath(), "VoidTweaks-" + System.Guid.NewGuid().ToString("N"));
+        Directory.CreateDirectory(dir);
+        var dest = Path.Combine(dir, fileName);
         using var http = new System.Net.Http.HttpClient { Timeout = System.TimeSpan.FromMinutes(5) };
         http.DefaultRequestHeaders.UserAgent.ParseAdd("VoidTweaks-Updater");
         using var resp = await http.GetAsync(url, System.Net.Http.HttpCompletionOption.ResponseHeadersRead);

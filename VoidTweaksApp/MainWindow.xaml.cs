@@ -187,10 +187,27 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
         {
             UpdateBtn.IsEnabled = false;
             UpdateText.Text = Loc.S("Finding installer…");
-            var url = await Engine.LatestSetupUrl();
-            if (string.IsNullOrWhiteSpace(url)) { OpenUrl(releasesPage); UpdateBtn.IsEnabled = true; return; }
+            var info = await Engine.LatestInstallerAsync();
+            if (info == null) { OpenUrl(releasesPage); UpdateBtn.IsEnabled = true; return; }
             UpdateText.Text = Loc.S("Downloading update…");
-            var path = await Engine.DownloadToTempAsync(url, "VoidTweaks-Setup.exe");
+            var path = await Engine.DownloadToTempAsync(info.Url, info.Name);
+            // Verify the download's SHA256 against the published SHA256SUMS before running anything.
+            if (!string.IsNullOrEmpty(info.Sha256))
+            {
+                UpdateText.Text = Loc.S("Verifying download…");
+                var actual = await System.Threading.Tasks.Task.Run(() => Engine.Sha256OfFile(path));
+                if (!string.Equals(actual, info.Sha256, StringComparison.OrdinalIgnoreCase))
+                {
+                    Log($"Update blocked — checksum mismatch. Expected {info.Sha256}, got {actual}.");
+                    UpdateText.Text = Loc.S("Update blocked — the download didn't match its checksum. Opening the releases page.");
+                    try { System.IO.File.Delete(path); } catch { }
+                    OpenUrl(releasesPage);
+                    UpdateBtn.IsEnabled = true;
+                    return;
+                }
+                Log("Update verified (SHA256 OK).");
+            }
+            else Log("Update: no published checksum found — proceeding over HTTPS only.");
             UpdateText.Text = Loc.S("Starting installer…");
             System.Diagnostics.Process.Start(new System.Diagnostics.ProcessStartInfo(path) { UseShellExecute = true });
             System.Windows.Application.Current.Shutdown();
