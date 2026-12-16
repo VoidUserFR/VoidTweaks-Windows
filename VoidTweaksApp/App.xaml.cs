@@ -39,8 +39,27 @@ public partial class App : System.Windows.Application
         {
             Log("Task", ev.Exception); ev.SetObserved();
         };
+        // Always leave a breadcrumb so "it won't open" reports come with a log, even on a silent startup failure.
+        Info("startup: OnStartup reached");
         base.OnStartup(e);
-        new MainWindow().Show();
+        try
+        {
+            new MainWindow().Show();
+            Info("startup: main window shown");
+        }
+        catch (Exception ex) { Log("MainWindow ctor", ex); Notify(ex); }
+    }
+
+    // Best-effort info line to crash.log (never throws). Used for startup breadcrumbs.
+    public static void Info(string msg)
+    {
+        try
+        {
+            Directory.CreateDirectory(LogDir);
+            var v = System.Reflection.Assembly.GetExecutingAssembly().GetName().Version?.ToString() ?? "?";
+            File.AppendAllText(LogPath, $"[{DateTime.Now:yyyy-MM-dd HH:mm:ss}] v{v}  {Environment.OSVersion}  — {msg}{Environment.NewLine}");
+        }
+        catch { }
     }
 
     public static string LogDir => Path.Combine(Environment.GetFolderPath(Environment.SpecialFolder.LocalApplicationData), "VoidTweaks");

@@ -4,7 +4,7 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <UseWindowsForms>true</UseWindowsForms>
-    <Version>3.4.0</Version>
+    <Version>3.5.0</Version>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>VoidTweaks</AssemblyName>
@@ -17,7 +17,8 @@
     <Using Remove="System.Drawing" />
   </ItemGroup>
   <ItemGroup>
-    <PackageReference Include="WPF-UI" Version="4.3.0" />
+    <!-- Pinned to 3.0.5: the 4.x major bump (shipped in v3.4) broke startup for some users. Do not bump without testing on a clean VM. -->
+    <PackageReference Include="WPF-UI" Version="3.0.5" />
   </ItemGroup>
   <ItemGroup>
     <None Include="..\tweaks.json" Link="tweaks.json">

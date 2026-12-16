@@ -19,7 +19,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private string _search = "";
     private bool _navving;
     private Color _accent = (Color)ColorConverter.ConvertFromString("#8B7CF0");
-    public const string Version = "3.4";
+    public const string Version = "3.5";
     private HashSet<string> _favs = Engine.GetFavorites();
     private string _perfTab = "Power plans";
     private System.Threading.CancellationTokenSource? _stressCts;
@@ -232,10 +232,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             if (!string.IsNullOrEmpty(seen) && seen != Version)
             {
                 var body = Loc.S("What's new in VoidTweaks v" + Version + ":") + "\n\n"
-                    + Loc.S("•  BIOS tweaks — a new low-level section behind a 15s safety warning.") + "\n"
-                    + Loc.S("•  NullZone is now pure black & white, with a bolder starfield.") + "\n"
-                    + Loc.S("•  Auto restore point — opt-in safety net before bulk changes (once a day).") + "\n"
-                    + Loc.S("•  488 new translated strings across all 8 languages.") + "\n\n"
+                    + Loc.S("•  Fixed a startup issue that stopped the app opening for some people on v3.4.") + "\n"
+                    + Loc.S("•  Keep tweaks after Windows Update — opt-in auto re-apply (Settings ▸ Maintenance).") + "\n"
+                    + Loc.S("•  New AI tweaks: block Click to Do, the Settings AI agent, harder Recall block, and uninstall Copilot.") + "\n\n"
                     + Loc.S("💜 Check out my profile: guns.lol/hunk_ — tips and more. Much love!");
                 System.Windows.MessageBox.Show(this, body, Loc.S("VoidTweaks — What's new"),
                     System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
