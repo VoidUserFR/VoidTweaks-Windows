@@ -3,7 +3,7 @@
 ; Output: installer\VoidTweaks-Setup.exe
 
 #define MyAppName "VoidTweaks"
-#define MyAppVersion "3.5"
+#define MyAppVersion "3.6"
 #define MyAppPublisher "VoidTweaks"
 #define MyAppExe "VoidTweaks.exe"
 
@@ -34,6 +34,14 @@ WizardStyle=modern
 ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 PrivilegesRequired=admin
+; Close a running VoidTweaks before installing so an open app can't lock files and fail the setup
+; (a common "the setup doesn't work" on reinstall/update). Don't auto-restart it afterwards.
+CloseApplications=yes
+RestartApplications=no
+; Write a setup log so install failures can actually be diagnosed (Inno writes it to %TEMP%).
+SetupLogging=yes
+; Reuse the previous install folder on update instead of installing a second copy.
+UsePreviousAppDir=yes
 
 [Languages]
 Name: "english"; MessagesFile: "compiler:Default.isl"

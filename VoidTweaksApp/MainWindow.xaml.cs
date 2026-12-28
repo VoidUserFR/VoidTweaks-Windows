@@ -19,7 +19,7 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
     private string _search = "";
     private bool _navving;
     private Color _accent = (Color)ColorConverter.ConvertFromString("#8B7CF0");
-    public const string Version = "3.5";
+    public const string Version = "3.6";
     private HashSet<string> _favs = Engine.GetFavorites();
     private string _perfTab = "Power plans";
     private System.Threading.CancellationTokenSource? _stressCts;
@@ -232,9 +232,9 @@ public partial class MainWindow : Wpf.Ui.Controls.FluentWindow
             if (!string.IsNullOrEmpty(seen) && seen != Version)
             {
                 var body = Loc.S("What's new in VoidTweaks v" + Version + ":") + "\n\n"
-                    + Loc.S("•  Fixed a startup issue that stopped the app opening for some people on v3.4.") + "\n"
-                    + Loc.S("•  Keep tweaks after Windows Update — opt-in auto re-apply (Settings ▸ Maintenance).") + "\n"
-                    + Loc.S("•  New AI tweaks: block Click to Do, the Settings AI agent, harder Recall block, and uninstall Copilot.") + "\n\n"
+                    + Loc.S("•  Setup fixes — the app now always runs as admin, so tweaks actually apply after install.") + "\n"
+                    + Loc.S("•  The installer now closes a running copy first, so updating no longer fails on locked files.") + "\n"
+                    + Loc.S("•  Still unsigned, so SmartScreen may warn — click More info ▸ Run anyway (or use the portable zip).") + "\n\n"
                     + Loc.S("💜 Check out my profile: guns.lol/hunk_ — tips and more. Much love!");
                 System.Windows.MessageBox.Show(this, body, Loc.S("VoidTweaks — What's new"),
                     System.Windows.MessageBoxButton.OK, System.Windows.MessageBoxImage.Information);
